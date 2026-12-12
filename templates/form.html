@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Food Board Form</title>
+</head>
+<body>
+    <p>Submit your food-related information below:</p>
+    <form method = "post">
+        <label for = "foodname">Food Name:</label>
+        <input type = "text" id = "foodname" name = "foodname" required><br><br>
+
+        <label for = "location">Location:</label>
+        <input type = "text" id = "location" name = "location" required><br><br>
+
+        <label for = "description">Description (optional):</label>
+        <textarea id = "description" name = "description"></textarea><br><br>
+
+        <label for = "starttime">Start Time:</label>
+        <input type = "time" id = "starttime" name = "starttime" required><br><br>
+
+        <label for = "endtime">End Time:</label>
+        <input type = "time" id = "endtime" name = "endtime" required><br><br>
+
+        <label for = "ingredients">Ingredients:</label>
+        <input type = "text" id = "ingredients" name = "ingredients" required><br><br>
+
+        <label for = "foodcount">Food Count:</label>
+        <input type = "number" id = "foodcount" name = "foodcount" min="1" required><br><br>
+
+        <input type = "submit" value = "Submit">
+    </form>
+</body>
+</html>

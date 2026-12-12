@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Food Board</title>
+</head>
+<body>
+    <p>Welcome to the Campus Food Board!</p>
+    <a href="{{ url_for('form_post') }}">Add my food item</a>
+
+    {% if foods %}
+        {% for food in foods%}
+            <p>
+                {{ food["foodname"] }} — {{ food["location"] }} |
+                Remaining: {{ food["remaining"] }}/{{ food["total"] }} |
+                Time: {{ food["startTime"] }} to {{ food["endTime"] }} |
+                Ingredients: {{ food["ingredients"] }} |
+                {{ food["description"] }}
+        </p>
+        {% endfor %}
+    {% else %}
+        <p>No food available at the moment.</p>
+    {% endif %} 
+</body>
+</html>
