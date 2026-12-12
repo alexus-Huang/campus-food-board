@@ -1,0 +1,200 @@
+/* form.css — Slug Bites submission form page */
+
+header {
+    background: var(--ucsc-blue);
+    color: #fff;
+    padding: 48px 20px 64px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.85;
+    margin-bottom: 8px;
+    transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.back-link:hover {
+    opacity: 1;
+    color: var(--ucsc-gold);
+}
+
+h1 {
+    font-family: "Poppins", sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin: 12px 0 8px;
+    line-height: 1.05;
+}
+
+h1 span {
+    color: var(--ucsc-gold);
+}
+
+header p {
+    margin: 0 auto;
+    max-width: 520px;
+    opacity: 0.85;
+    font-size: 1.05rem;
+}
+
+main {
+    max-width: 680px;
+    margin: -32px auto 60px;
+    padding: 0 20px;
+    position: relative;
+}
+
+/* Form Card */
+.form-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid #e3e9f0;
+    border-top: 6px solid var(--ucsc-gold);
+    box-shadow: 0 8px 24px rgba(0, 60, 108, 0.1);
+    padding: 32px;
+}
+
+.form-intro {
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ucsc-blue);
+}
+
+label .opt {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+input[type="text"],
+input[type="time"],
+input[type="number"],
+textarea {
+    width: 100%;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1.5px solid #d6e0ea;
+    border-radius: 12px;
+    padding: 12px 14px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+textarea {
+    min-height: 104px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+input[type="text"]:hover,
+input[type="time"]:hover,
+input[type="number"]:hover,
+textarea:hover {
+    border-color: #b8c7d8;
+}
+
+input[type="text"]:focus,
+input[type="time"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--ucsc-blue);
+    box-shadow: 0 0 0 4px rgba(253, 199, 0, 0.35);
+}
+
+.hint-text {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+/* Submit Button */
+.actions {
+    margin-top: 8px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+input[type="submit"],
+.submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--ucsc-gold);
+    color: var(--ucsc-blue);
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 60, 108, 0.18);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="submit"]:hover,
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(0, 60, 108, 0.24);
+}
+
+input[type="submit"]:focus-visible,
+.submit-btn:focus-visible {
+    outline: 3px solid var(--ucsc-blue);
+    outline-offset: 2px;
+}
+
+/* Mobile Layout */
+@media (max-width: 600px) {
+    .form-card {
+        padding: 24px 20px;
+    }
+
+    .field-row {
+        grid-template-columns: 1fr;
+    }
+
+    input[type="submit"],
+    .submit-btn {
+        width: 100%;
+    }
+}
+

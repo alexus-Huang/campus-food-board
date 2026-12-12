@@ -4,32 +4,65 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Campus Food Board Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/form.css') }}">
 </head>
 <body>
-    <p>Submit your food-related information below:</p>
-    <form method = "post">
-        <label for = "foodname">Food Name:</label>
-        <input type = "text" id = "foodname" name = "foodname" required><br><br>
+    <header>
+        <a class="back-link" href="{{ url_for('foodlist') }}">← Back to Food Board</a>
+        <h1>Slug <span>Bites</span></h1>
+        <p>Share leftover food with students on campus.</p>
+    </header>
 
-        <label for = "location">Location:</label>
-        <input type = "text" id = "location" name = "location" required><br><br>
+    <main>
+        <div class="form-card">
+            <p class="form-intro">Submit your food-related information below:</p>
 
-        <label for = "description">Description (optional):</label>
-        <textarea id = "description" name = "description"></textarea><br><br>
+            <form method="post">
+                <div class="field">
+                    <label for="foodname">Food Name</label>
+                    <input type="text" id="foodname" name="foodname" placeholder="e.g., Cheese Pizza" required>
+                </div>
 
-        <label for = "starttime">Start Time:</label>
-        <input type = "time" id = "starttime" name = "starttime" required><br><br>
+                <div class="field">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location" placeholder="e.g., McHenry Library Lobby" required>
+                </div>
 
-        <label for = "endtime">End Time:</label>
-        <input type = "time" id = "endtime" name = "endtime" required><br><br>
+                <div class="field">
+                    <label for="description">Description <span class="opt">(optional)</span></label>
+                    <textarea id="description" name="description" placeholder="Any pickup notes, dietary details, or room directions..."></textarea>
+                </div>
 
-        <label for = "ingredients">Ingredients:</label>
-        <input type = "text" id = "ingredients" name = "ingredients" required><br><br>
+                <div class="field-row">
+                    <div class="field">
+                        <label for="starttime">Start Time</label>
+                        <input type="time" id="starttime" name="starttime" required>
+                    </div>
 
-        <label for = "foodcount">Food Count:</label>
-        <input type = "number" id = "foodcount" name = "foodcount" min="1" required><br><br>
+                    <div class="field">
+                        <label for="endtime">End Time</label>
+                        <input type="time" id="endtime" name="endtime" required>
+                    </div>
+                </div>
 
-        <input type = "submit" value = "Submit">
-    </form>
+                <div class="field">
+                    <label for="ingredients">Ingredients</label>
+                    <input type="text" id="ingredients" name="ingredients" placeholder="e.g., Wheat, dairy, tomatoes, basil" required>
+                    <span class="hint-text">Helpful for students with food allergies or dietary restrictions.</span>
+                </div>
+
+                <div class="field">
+                    <label for="foodcount">Food Count</label>
+                    <input type="number" id="foodcount" name="foodcount" min="1" placeholder="e.g., 15" required>
+                    <span class="hint-text">Approximate number of servings or boxes available.</span>
+                </div>
+
+                <div class="actions">
+                    <input type="submit" value="Post Food">
+                </div>
+            </form>
+        </div>
+    </main>
 </body>
 </html>

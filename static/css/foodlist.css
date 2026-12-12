@@ -135,9 +135,9 @@ main { margin-top: 0 !important; }
 .details p { margin: 0; line-height: 1.5; }
 
 .empty {
-    text-align: center; background: var(--card);
-    border-radius: var(--radius);
-    padding: 48px 20px; border: 2px dashed #cfd9e4; color: var(--muted);
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--muted);
 }
 .empty .emoji { font-size: 44px; }
 .empty h3 {
