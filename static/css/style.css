@@ -1,0 +1,21 @@
+/* style.css — shared site styles (UCSC colors + base) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    --ucsc-blue: #003c6c;   /* UCSC Blue */
+    --ucsc-gold: #fdc700;   /* UCSC Gold */
+    --blue-soft: #e6eef5;
+    --bg: #f6f8fb;
+    --text: #1b2430;
+    --muted: #5b6b7c;
+    --card: #ffffff;
+    --radius: 18px;
+}
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Inter", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}

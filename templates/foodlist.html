@@ -3,24 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campus Food Board</title>
+    <title>Slug Bites</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/foodlist.css') }}">
 </head>
 <body>
-    <p>Welcome to the Campus Food Board!</p>
-    <a href="{{ url_for('form_post') }}">Add my food item</a>
+    <header>
+        <h1>Slug <span>Bites</span></h1>
+        <p>Free and leftover food around campus. Grab it before it's gone!</p>
+        <a class="add-btn" href="{{ url_for('form_post') }}">＋ Add my food item</a>
+    </header>
 
-    {% if foods %}
-        {% for food in foods%}
-            <p>
-                {{ food["foodname"] }} — {{ food["location"] }} |
-                Remaining: {{ food["remaining"] }}/{{ food["total"] }} |
-                Time: {{ food["startTime"] }} to {{ food["endTime"] }} |
-                Ingredients: {{ food["ingredients"] }} |
-                {{ food["description"] }}
-        </p>
-        {% endfor %}
-    {% else %}
-        <p>No food available at the moment.</p>
-    {% endif %} 
+    <main>
+        {% if foods %}
+            <p class="hint">👆 <b>Tap any card</b> to see ingredients and details</p>
+            <div class="grid">
+            {% for food in foods %}
+                {% set rem = food["remaining"]|float if food["remaining"] not in [None, ""] else 0 %}
+                {% set tot = food["total"]|float if food["total"] not in [None, ""] else 0 %}
+                {% set raw_pct = (rem / tot * 100) if tot > 0 else 0 %}
+                {% set pct = 0 if raw_pct < 0 else (100 if raw_pct > 100 else raw_pct) %}
+                <details class="card">
+                    <summary>
+                        <div class="top">
+                            <div>
+                                <h3 class="name">{{ food["foodname"] }}</h3>
+                                <p class="loc">📍 {{ food["location"] }}</p>
+                            </div>
+                            <span class="left">{{ food["remaining"] }}/{{ food["total"] }} left</span>
+                        </div>
+                        <div class="bar"><div data-pct="{{ pct|round|int }}"></div></div>
+                        <div class="meta">
+                            <span class="time">🕒 {{ food["startTime"] }} - {{ food["endTime"] }}</span>
+                            <span class="more">
+                                <span class="closed-txt">More info</span><span class="open-txt">Less</span>
+                                <span class="chev">▾</span>
+                            </span>
+                        </div>
+                    </summary>
+                    <div class="details">
+                        <h4>Ingredients</h4>
+                        <p>{{ food["ingredients"] }}</p>
+                        <h4>Description</h4>
+                        <p>{{ food["description"] }}</p>
+                    </div>
+                </details>
+            {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty">
+                <div class="emoji">🍽️</div>
+                <h3>No food available right now</h3>
+                <p>Check back soon, or be the hero and post some!</p>
+            </div>
+        {% endif %}
+    </main>
+
+    <script>
+        document.querySelectorAll('.bar > div[data-pct]').forEach((el) => {
+            el.style.width = `${el.dataset.pct}%`;
+        });
+    </script>
 </body>
 </html>

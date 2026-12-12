@@ -1,0 +1,146 @@
+/* foodlist.css — Slug Bites page */
+header {
+    background: var(--ucsc-blue);
+    color: #fff;
+    padding: 48px 20px 72px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+h1 {
+    font-family: "Poppins", sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    margin: 16px 0 8px;
+    line-height: 1.05;
+}
+h1 span { color: var(--ucsc-gold); }
+
+header p {
+    margin: 0 auto 28px;
+    max-width: 520px;
+    opacity: .85;
+    font-size: 1.05rem;
+}
+
+.add-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ucsc-gold); color: var(--ucsc-blue);
+    font-family: "Poppins", sans-serif; font-weight: 700;
+    padding: 14px 26px; border-radius: 999px; text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,.25);
+    transition: transform .15s ease;
+}
+.add-btn:hover { transform: translateY(-2px); }
+
+main {
+    max-width: 1100px;
+    margin: -36px auto 60px;
+    padding: 0 20px;
+    position: relative;
+}
+main { margin-top: 0 !important; }
+
+.hint {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    margin: 24px 0 18px;
+}
+.hint b { color: var(--ucsc-blue); }
+
+.grid {
+    display: grid; gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    align-items: start;
+}
+
+/* Card */
+.card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid #e3e9f0;
+    box-shadow: 0 4px 14px rgba(0,60,108,.08);
+    overflow: hidden;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0,60,108,.16);
+    border-color: var(--ucsc-gold);
+}
+.card[open] { border-color: var(--ucsc-blue); }
+
+.card summary {
+    list-style: none; cursor: pointer;
+    padding: 20px 20px 16px;
+    border-top: 6px solid var(--ucsc-gold);
+}
+.card summary::-webkit-details-marker { display: none; }
+.card summary:focus-visible {
+    outline: 3px solid var(--ucsc-gold);
+    outline-offset: -3px;
+}
+
+.top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.name {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700; font-size: 1.3rem;
+    margin: 0; color: var(--ucsc-blue);
+}
+.loc { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+.left {
+    background: var(--blue-soft); color: var(--ucsc-blue);
+    font-weight: 700; font-size: 13px; white-space: nowrap;
+    padding: 6px 10px; border-radius: 999px;
+}
+
+.bar {
+    height: 8px; background: var(--blue-soft);
+    border-radius: 999px; margin: 14px 0 12px; overflow: hidden;
+}
+.bar > div { height: 100%; background: var(--ucsc-gold); border-radius: 999px; }
+
+.meta {
+    display: flex; justify-content: space-between;
+    align-items: center; font-size: 14px;
+}
+.time { color: var(--text); font-weight: 500; }
+
+.more {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--ucsc-blue); font-weight: 600; font-size: 13px;
+}
+.more .chev { transition: transform .2s ease; display: inline-block; }
+.card[open] .more .chev { transform: rotate(180deg); }
+.more .open-txt { display: none; }
+.card[open] .more .open-txt { display: inline; }
+.card[open] .more .closed-txt { display: none; }
+
+.details {
+    padding: 4px 20px 20px;
+    border-top: 1px dashed #d6e0ea;
+    animation: drop .2s ease;
+}
+@keyframes drop {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
+}
+.details h4 {
+    margin: 16px 0 6px; font-size: 12px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted);
+}
+.details p { margin: 0; line-height: 1.5; }
+
+.empty {
+    text-align: center; background: var(--card);
+    border-radius: var(--radius);
+    padding: 48px 20px; border: 2px dashed #cfd9e4; color: var(--muted);
+}
+.empty .emoji { font-size: 44px; }
+.empty h3 {
+    font-family: "Poppins", sans-serif;
+    color: var(--ucsc-blue); margin: 10px 0 6px;
+}

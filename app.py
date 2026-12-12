@@ -9,7 +9,6 @@ def get_db():
     return sqlite3.connect(DB_PATH)
 
 def init_db():
-    # connect to foodlist.db
     conn = get_db()
     try:
         with conn:
@@ -32,17 +31,12 @@ def init_db():
 init_db()
 
 @app.route("/")
-def hello_word():
-    return "<h1>Hello, World!</h1>"
-
-
-@app.route("/foodlist")
 def foodlist():
     """
-    Display the list of food items from the database.
+    Main page: display the list of food items from the database.
     ORDER BY id DESC to show the most recent entries first.
     """
-    conn = get_db()
+    conn = get_db() 
     conn.row_factory = sqlite3.Row
     try:
         rows = conn.execute(
@@ -54,7 +48,7 @@ def foodlist():
         ).fetchall()
     finally:
         conn.close()
-    return render_template("foodlist.html", foods = rows)
+    return render_template("foodlist.html", foods=rows)
 
 
 @app.route("/form", methods=["GET", "POST"])
@@ -62,9 +56,7 @@ def form_post():
     """
     Handle the form submission for adding new food items.
     """
-
     if request.method == "POST":
-        # get food information from the form
         foodname = (request.form.get("foodname") or "").strip()
         location = (request.form.get("location") or "").strip()
         description = (request.form.get("description") or "").strip() or "No description"
@@ -73,15 +65,13 @@ def form_post():
         ingredients = (request.form.get("ingredients") or "").strip()
         foodCount = request.form.get("foodcount")
 
-        # convert foodCount to integer
         try:
             foodCount = int(foodCount)
             if foodCount <= 0:
                 return "Food count must be a positive integer."
         except (ValueError, TypeError):
             return "Food count must be an integer."
-        
-        # connect to foodlist.db
+
         conn = get_db()
         try:
             with conn:
@@ -95,7 +85,7 @@ def form_post():
             return f"An error occurred while inserting the food information: {e}"
         finally:
             conn.close()
-        
+
         return redirect(url_for("foodlist"))
 
     return render_template("form.html")
