@@ -65,12 +65,12 @@ def form_post():
 
     if request.method == "POST":
         # get food information from the form
-        foodname = (request.form.get("foodname")).strip()
-        location = (request.form.get("location")).strip()
+        foodname = (request.form.get("foodname") or "").strip()
+        location = (request.form.get("location") or "").strip()
         description = (request.form.get("description") or "").strip() or "No description"
         startTime = request.form.get("starttime")
         endTime = request.form.get("endtime")
-        ingredients = (request.form.get("ingredients")).strip()
+        ingredients = (request.form.get("ingredients") or "").strip()
         foodCount = request.form.get("foodcount")
 
         # convert foodCount to integer
@@ -101,5 +101,4 @@ def form_post():
     return render_template("form.html")
 
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
