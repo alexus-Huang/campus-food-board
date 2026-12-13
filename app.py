@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, jsonify
 import sqlite3
 from pathlib import Path
 
@@ -89,6 +89,47 @@ def form_post():
         return redirect(url_for("foodlist"))
 
     return render_template("form.html")
+
+@app.route("/<int:food_id>", methods=["POST"])
+def updateFoodCount(food_id):
+    data = request.get_json(silent=True) or {}
+    delta = data.get("delta")
+    if isinstance (delta, bool) or delta not in [-1,1]:
+        return jsonify({"error": "Invalid delta value"}), 400
+    conn = get_db()
+    conn.row_factory = sqlite3.Row
+    try:
+        # read current item from db
+        row = conn.execute(
+            "SELECT id, total, remaining FROM foodlist WHERE id = ?",
+            (food_id,),
+        ).fetchone()
+
+        if row is None:
+            return jsonify({"error": "Food item not found"}), 404
+        
+
+        # calculate new remaining count, between 0 and total
+        raw_remaining = row["remaining"] + delta
+        new_remaining = max(0,min(row["total"],raw_remaining))
+
+        # save updated count in db
+        with conn:
+            conn.execute(
+                "UPDATE foodlist SET remaining = ? WHERE id = ?",
+                (new_remaining, food_id),
+            )
+        
+        # send updated numebrs back as JSON
+        return jsonify({
+            "id": food_id,
+            "remaining": new_remaining,
+            "total": row["total"],
+        }), 200
+    finally:
+        conn.close()
+
+
 
 if __name__ == "__main__":
     app.run(debug=True)

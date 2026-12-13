@@ -23,13 +23,14 @@
                 {% set tot = food["total"]|float if food["total"] not in [None, ""] else 0 %}
                 {% set raw_pct = (rem / tot * 100) if tot > 0 else 0 %}
                 {% set pct = 0 if raw_pct < 0 else (100 if raw_pct > 100 else raw_pct) %}
-                <details class="card">
+                <details class="card" data-id="{{ food['id']}}">
                     <summary>
                         <div class="top">
                             <div>
                                 <h3 class="name">{{ food["foodname"] }}</h3>
                                 <p class="loc">📍 {{ food["location"] }}</p>
                             </div>
+                            <span><button class="foodCount" data-delta="-1"> - </button><button class="foodCount" data-delta="+1"> + </button></span>
                             <span class="left">{{ food["remaining"] }}/{{ food["total"] }} left</span>
                         </div>
                         <div class="bar"><div data-pct="{{ pct|round|int }}"></div></div>
@@ -64,5 +65,6 @@
             el.style.width = `${el.dataset.pct}%`;
         });
     </script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
