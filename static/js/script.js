@@ -19,7 +19,6 @@ buttons.forEach((button) =>{
                 return response.json();
             })
             .then((updated) => {
-                // 1. Update "X/Y left" text on this card
                 const leftEl = card.querySelector(".left");
                 if (leftEl) {
                     leftEl.textContent = `${updated.remaining}/${updated.total} left`;
