@@ -1,0 +1,11 @@
+# Local SQLite database (contains food items and user accounts)
+foodlist.db
+foodlist.db-journal
+foodlist.db-wal
+foodlist.db-shm
+
+# Environment / secrets / Python artifacts
+.env
+__pycache__/
+*.py[cod]
+.venv/
