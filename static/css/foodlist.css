@@ -5,7 +5,7 @@ header {
     padding: 48px 20px 72px;
     text-align: center;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
 }
 
 h1 {
@@ -143,4 +143,69 @@ main { margin-top: 0 !important; }
 .empty h3 {
     font-family: "Poppins", sans-serif;
     color: var(--ucsc-blue); margin: 10px 0 6px;
+}
+
+/* Signup, login, logout */
+.user-menu {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 20;
+}
+
+.personIcon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.personIcon:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.22);
+    border-color: #fff;
+}
+
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 150px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid #e3e9f0;
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(0, 60, 108, 0.18);
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: left;
+}
+
+.user-dropdown[hidden] {
+    display: none;
+}
+
+.user-dropdown a {
+    padding: 10px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--ucsc-blue);
+    font-weight: 600;
+    font-size: 14px;
+    transition: background-color 0.15s ease;
+}
+
+.user-dropdown a:hover {
+    background: var(--blue-soft);
 }

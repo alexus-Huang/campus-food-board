@@ -38,3 +38,32 @@ buttons.forEach((button) =>{
             });
     })
 })
+
+
+// Signup, login, logout buttons
+const menuBtn = document.getElementById("userMenuBtn");
+const dropdown = document.getElementById("userDropdown");
+
+function closeMenu() {
+        dropdown.hidden = true;
+        menuBtn.setAttribute("aria-expanded", "false");
+}
+
+menuBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = !dropdown.hidden;
+    dropdown.hidden = isOpen;
+    menuBtn.setAttribute("aria-expanded", String(!isOpen));
+});
+
+document.addEventListener("click", (e) => {
+    if (!e.target.closest(".user-menu")) {
+        closeMenu();
+    }
+});
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+        closeMenu();
+    }
+});
