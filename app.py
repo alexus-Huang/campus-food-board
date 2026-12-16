@@ -3,6 +3,7 @@ import sqlite3
 import os
 from pathlib import Path
 from werkzeug.security import generate_password_hash, check_password_hash
+from functools import wraps
 
 
 app = Flask(__name__)
@@ -65,8 +66,25 @@ def foodlist():
         conn.close()
     return render_template("foodlist.html", foods=rows)
 
+def login_required(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        if "user_id" not in session:
+            return redirect(url_for("login"))
+        return func(*args, **kwargs)
+    return wrapper
+
+def login_api_required(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        if "user_id" not in session:
+            return jsonify({"error":"Authentication required"}), 401
+        return func(*args, **kwargs)
+    return wrapper
+
 
 @app.route("/form", methods=["GET", "POST"])
+@login_required
 def form_post():
     """
     Handle the form submission for adding new food items.
@@ -80,6 +98,8 @@ def form_post():
         ingredients = (request.form.get("ingredients") or "").strip()
         foodCount = request.form.get("foodcount")
 
+        user_id = session.get("user_id")
+
         try:
             foodCount = int(foodCount)
             if foodCount <= 0:
@@ -92,20 +112,20 @@ def form_post():
             with conn:
                 conn.execute("""
                     INSERT INTO foodlist (
-                        foodname, location, description, startTime, endTime, ingredients, total, remaining
+                        foodname, location, description, startTime, endTime, ingredients, total, remaining, user_id
                     )
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                """, (foodname, location, description, startTime, endTime, ingredients, foodCount, foodCount))
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, (foodname, location, description, startTime, endTime, ingredients, foodCount, foodCount, user_id))
         except sqlite3.Error as e:
             return f"An error occurred while inserting the food information: {e}"
         finally:
             conn.close()
 
         return redirect(url_for("foodlist"))
-
     return render_template("form.html")
 
 @app.route("/<int:food_id>", methods=["POST"])
+@login_api_required
 def updateFoodCount(food_id):
     data = request.get_json(silent=True) or {} # get JSON data from request, or empty dict if none
     delta = data.get("delta") # get delta value from JSON data
@@ -123,7 +143,6 @@ def updateFoodCount(food_id):
         if row is None: # check if the food item exists in the database
             return jsonify({"error": "Food item not found"}), 404
         
-
         # calculate new remaining count, between 0 and total
         raw_remaining = row["remaining"] + delta # calculate the new remaining count by adding delta to the current remaining count
         
