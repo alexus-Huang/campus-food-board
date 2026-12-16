@@ -33,7 +33,7 @@
 
     <main>
         {% if foods %}
-            <p class="hint">👆 <b>Tap any card</b> to see ingredients and details</p>
+            <p class="hint"><b>Tap any card</b> to see ingredients and details</p>
             <div class="grid">
             {% for food in foods %}
                 {% set rem = food["remaining"]|float if food["remaining"] not in [None, ""] else 0 %}
