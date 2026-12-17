@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
-
+import re
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev")  # Use a secure secret key in production
@@ -179,7 +179,9 @@ def signup():
 
         if not username or not email or not password:
             return render_template("signup.html", error = "All fields are required.")
-        
+            
+        if not re.fullmatch(r"^[A-Za-z0-9_]{3,20}$", username):
+                return render_template("signup.html", error = "Username must contain alphanumeric characters, minimum length of 3 & maximum length of 20")
         password_hash = generate_password_hash(password)
         conn = get_db()
         try:

@@ -18,7 +18,7 @@
             <form method="post">
                 <div class="field">
                     <label for="username">Username</label>
-                    <input type="text" id="username" name="username"  minlength="3" maxlength="20" placeholder="e.g., foodclub" required>
+                    <input type="text" id="username" name="username"  minlength="3" maxlength="20" placeholder="e.g., foodclub" pattern="[A-Za-z0-9_]{3,20}" title="3 to 20 letters, numbers, or underscores (no spaces or symbols)" required>
                 </div>
 
                 <div class="field">
