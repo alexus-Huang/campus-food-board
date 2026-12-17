@@ -136,12 +136,15 @@ def updateFoodCount(food_id):
     try:
         # read current item from db
         row = conn.execute( # execute SQL query to get the food item by id
-            "SELECT id, total, remaining FROM foodlist WHERE id = ?",
+            "SELECT id, total, remaining, user_id FROM foodlist WHERE id = ?",
             (food_id,),
         ).fetchone()
 
         if row is None: # check if the food item exists in the database
             return jsonify({"error": "Food item not found"}), 404
+        
+        if int(row["user_id"]) != int(session.get("user_id")):
+            return jsonify({"error":"Forbidden"}), 403
         
         # calculate new remaining count, between 0 and total
         raw_remaining = row["remaining"] + delta # calculate the new remaining count by adding delta to the current remaining count
