@@ -151,6 +151,17 @@ main { margin-top: 0 !important; }
     top: 20px;
     right: 20px;
     z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.username {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.2;
+    white-space: nowrap;
 }
 
 .personIcon {
