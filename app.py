@@ -57,7 +57,7 @@ def foodlist():
     try:
         rows = conn.execute(
             """
-            SELECT id, foodname, location, description, startTime, endTime, ingredients, total, remaining
+            SELECT id, foodname, location, description, startTime, endTime, ingredients, total, remaining, user_id
             FROM foodlist
             ORDER BY id DESC
             """
