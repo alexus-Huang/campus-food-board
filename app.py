@@ -57,9 +57,13 @@ def foodlist():
     try:
         rows = conn.execute(
             """
-            SELECT id, foodname, location, description, startTime, endTime, ingredients, total, remaining, user_id
+            SELECT foodlist.id, foodlist.foodname, foodlist.location, foodlist.description,
+                foodlist.startTime, foodlist.endTime, foodlist.ingredients,
+                foodlist.total, foodlist.remaining, foodlist.user_id,
+                users.username AS username
             FROM foodlist
-            ORDER BY id DESC
+            JOIN users ON foodlist.user_id = users.id
+            ORDER BY foodlist.id DESC
             """
         ).fetchall()
     finally:

@@ -265,3 +265,10 @@ main { margin-top: 0 !important; }
 .user-dropdown a:hover {
     background: var(--blue-soft);
 }
+
+.poster {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 500;
+}

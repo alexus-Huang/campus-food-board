@@ -49,6 +49,7 @@
                             <div>
                                 <h3 class="name">{{ food["foodname"] }}</h3>
                                 <p class="loc">📍 {{ food["location"] }}</p>
+                                <p class="poster">Posted by {{ food["username"] }}</p>
                             </div>
                             <div class="count-controls">
                                 {% if session.get("user_id") is not none and session.get("user_id")|int == food["user_id"]|int %}
