@@ -43,8 +43,11 @@
                 {% set tot = food["total"]|float if food["total"] not in [None, ""] else 0 %}
                 {% set raw_pct = (rem / tot * 100) if tot > 0 else 0 %}
                 {% set pct = 0 if raw_pct < 0 else (100 if raw_pct > 100 else raw_pct) %}
-                <details class="card" data-id="{{ food['id']}}">
+                <details class="card{% if food['expiring_soon'] %} card--expiring{% endif %}" data-id="{{ food['id'] }}">
                     <summary>
+                        {% if food["expiring_soon"] %}
+                            <span class="expiry-badge" role="status">20 minutes left</span>
+                        {% endif %}
                         <div class="top">
                             <div>
                                 <h3 class="name">{{ food["foodname"] }}</h3>

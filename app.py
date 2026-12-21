@@ -5,6 +5,7 @@ from pathlib import Path
 from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
 import re
+from datetime import datetime
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev")  # Use a secure secret key in production
@@ -54,6 +55,8 @@ def foodlist():
     """
     conn = get_db() 
     conn.row_factory = sqlite3.Row
+    foods = []
+    now = datetime.now()
     try:
         rows = conn.execute(
             """
@@ -66,9 +69,22 @@ def foodlist():
             ORDER BY foodlist.id DESC
             """
         ).fetchall()
+        for row in rows:
+            item = dict(row)
+            item["minutes_left"] = None
+            item["expiring_soon"] = False
+            try:
+                end_time = datetime.strptime((item["endTime"] or "").strip(), "%H:%M").time()
+                end_datetime = datetime.combine(now.date(), end_time)
+                mins = (end_datetime - now).total_seconds() / 60
+                item["minutes_left"] = mins
+                item["expiring_soon"] = 0 < mins <= 20
+            except ValueError:
+                pass
+            foods.append(item)
     finally:
         conn.close()
-    return render_template("foodlist.html", foods=rows)
+    return render_template("foodlist.html", foods=foods)
 
 def login_required(func):
     @wraps(func)
