@@ -44,7 +44,7 @@
                 {% set raw_pct = (rem / tot * 100) if tot > 0 else 0 %}
                 {% set pct = 0 if raw_pct < 0 else (100 if raw_pct > 100 else raw_pct) %}
                 <details
-                    class="card{% if food['expiring_soon'] %} card--expiring{% endif %}"
+                    class="card{% if food['expiring_soon'] %} card--expiring{% endif %}{% if food['minutes_left'] is not none and food['minutes_left'] <= 0 %} card--expired{% endif %}"
                     data-id="{{ food['id'] }}"
                     data-start-time="{{ food['startTime'] }}"
                     data-end-time="{{ food['endTime'] }}"

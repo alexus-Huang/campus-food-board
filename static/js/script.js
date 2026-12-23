@@ -106,16 +106,19 @@ function updateExpiryCountdowns() {
 
     document.querySelectorAll(".card[data-end-time]").forEach((card) => {
         const badge = card.querySelector(".expiry-badge");
-        if (!badge) return;
-
         const minsLeft = parseMinutesLeft(
             card.dataset.startTime,
             card.dataset.endTime,
             now
         );
 
-        const isExpiring = minsLeft !== null && minsLeft > 0 && minsLeft <= 20;
+        const isExpired = minsLeft !== null && minsLeft <= 0;
+        const isExpiring = !isExpired && minsLeft !== null && minsLeft <= 20;
+
+        card.classList.toggle("card--expired", isExpired);
         card.classList.toggle("card--expiring", isExpiring);
+
+        if (!badge) return;
 
         if (!isExpiring) {
             badge.hidden = true;
