@@ -293,3 +293,6 @@ main { margin-top: 0 !important; }
     border-radius: 999px;
     margin-bottom: 10px;
 }
+.expiry-badge[hidden] {
+    display: none;
+}

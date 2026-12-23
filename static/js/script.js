@@ -67,3 +67,66 @@ document.addEventListener("keydown", (e) => {
         closeMenu();
     }
 });
+
+// Count down timer
+function parseMinutesLeft(startStr, endStr, now = new Date()) {
+    if (!endStr) return null;
+
+    const match = endStr.trim().match(/^(\d{1,2}):(\d{2})$/);
+    if (!match) return null;
+
+    const endHour = Number(match[1]);
+    const endMin = Number(match[2]);
+    if (endHour > 23 || endMin > 59) return null;
+
+    const endDt = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate(),
+        endHour,
+        endMin,
+        0,
+        0
+    );
+
+    const startMatch = (startStr || "").trim().match(/^(\d{1,2}):(\d{2})$/);
+    if (startMatch) {
+        const startTotal = Number(startMatch[1]) * 60 + Number(startMatch[2]);
+        const endTotal = endHour * 60 + endMin;
+        if (endTotal < startTotal) {
+            endDt.setDate(endDt.getDate() + 1);
+        }
+    }
+
+    return (endDt - now) / 60000;
+}
+
+function updateExpiryCountdowns() {
+    const now = new Date();
+
+    document.querySelectorAll(".card[data-end-time]").forEach((card) => {
+        const badge = card.querySelector(".expiry-badge");
+        if (!badge) return;
+
+        const minsLeft = parseMinutesLeft(
+            card.dataset.startTime,
+            card.dataset.endTime,
+            now
+        );
+
+        const isExpiring = minsLeft !== null && minsLeft > 0 && minsLeft <= 20;
+        card.classList.toggle("card--expiring", isExpiring);
+
+        if (!isExpiring) {
+            badge.hidden = true;
+            return;
+        }
+
+        const wholeMins = Math.floor(minsLeft);
+        badge.textContent = wholeMins < 1 ? "<1m left" : `${wholeMins}m left`;
+        badge.hidden = false;
+    });
+}
+
+updateExpiryCountdowns();
+setInterval(updateExpiryCountdowns, 30000);
