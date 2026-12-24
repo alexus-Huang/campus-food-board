@@ -46,6 +46,7 @@
                 <details
                     class="card{% if food['expiring_soon'] %} card--expiring{% endif %}{% if food['is_expired'] %} card--expired{% endif %}{% if rem <= 0 %} card--soldout{% endif %}"
                     data-id="{{ food['id'] }}"
+                    data-food-id="{{ food['id'] }}"
                     data-start-at="{{ food['start_at'].isoformat() }}"
                     data-end-at="{{ food['end_at'].isoformat() }}"
                 >
@@ -71,11 +72,15 @@
                             <div class="count-controls">
                                 {% if session.get("user_id") is not none and session.get("user_id")|int == food["user_id"]|int %}
                                     <span class="stepper">
-                                        <button type="button" class="foodCount" data-delta="-1"> - </button>
-                                        <button type="button" class="foodCount" data-delta="+1"> + </button>
+                                        <button type="button" class="foodCount" data-delta="-1" aria-label="Decrease remaining count"> - </button>
+                                        <button type="button" class="foodCount" data-delta="1" aria-label="Increase remaining count"> + </button>
                                     </span>
                                 {% endif %}
-                                <span class="left">{{ food["remaining"] }}/{{ food["total"] }} left</span>
+                                <span
+                                    class="left"
+                                    data-remaining="{{ food['remaining'] }}"
+                                    data-total="{{ food['total'] }}"
+                                >{{ food["remaining"] }}/{{ food["total"] }} left</span>
                             </div>
                         </div>
                         <div class="bar"><div data-pct="{{ pct|round|int }}"></div></div>

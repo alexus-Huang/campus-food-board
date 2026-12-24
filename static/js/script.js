@@ -72,6 +72,66 @@ if (userMenuBtn && userDropdown) {
     });
 }
 
+document.addEventListener("click", async (event) => {
+    const btn = event.target.closest(".foodCount, [data-delta]");
+    if (!btn) return;
+
+    // Stop <summary> from toggling <details> open/closed when adjusting counts.
+    event.preventDefault();
+    event.stopPropagation();
+
+    const card = btn.closest(".card");
+    const foodId = card?.dataset.foodId || card?.dataset.id || btn.dataset.foodId;
+    if (!foodId) return;
+
+    const delta = Number(btn.dataset.delta);
+    if (delta !== 1 && delta !== -1) return;
+
+    const stepper = btn.closest(".stepper");
+    const buttons = stepper ? [...stepper.querySelectorAll("button")] : [btn];
+    buttons.forEach((b) => { b.disabled = true; });
+
+    try {
+        const res = await fetch(`/${encodeURIComponent(foodId)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ delta }),
+        });
+
+        if (res.status === 401) {
+            window.location.href = "/login";
+            return;
+        }
+        if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            console.warn("Count update failed:", res.status, err.error || "");
+            return;
+        }
+
+        const data = await res.json();
+        const remaining = Number(data.remaining);
+        const total = Number(data.total);
+
+        const leftEl = card.querySelector(".left");
+        if (leftEl && Number.isFinite(remaining) && Number.isFinite(total)) {
+            leftEl.dataset.remaining = String(remaining);
+            leftEl.dataset.total = String(total);
+            leftEl.textContent = `${remaining}/${total} left`;
+        }
+
+        const barFill = card.querySelector(".bar > div");
+        if (barFill && Number.isFinite(remaining) && Number.isFinite(total) && total > 0) {
+            const pct = Math.max(0, Math.min(100, (remaining / total) * 100));
+            barFill.dataset.pct = String(Math.round(pct));
+            barFill.style.width = `${pct}%`;
+        }
+
+        card.classList.toggle("card--soldout", remaining <= 0);
+    } finally {
+        buttons.forEach((b) => { b.disabled = false; });
+    }
+});
+
 formatLocalRanges();
 updateExpiryCountdowns();
 setInterval(updateExpiryCountdowns, 1000);
