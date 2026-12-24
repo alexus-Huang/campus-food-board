@@ -18,7 +18,7 @@
         <div class="form-card">
             <p class="form-intro">Submit your food-related information below:</p>
 
-            <form method="post">
+            <form method="post" id="foodPostForm">
                 <div class="field">
                     <label for="foodname">Food Name</label>
                     <input type="text" id="foodname" name="foodname" placeholder="e.g., Cheese Pizza" required>
@@ -46,6 +46,10 @@
                     </div>
                 </div>
 
+                <input type="hidden" id="client_tz_offset_minutes" name="client_tz_offset_minutes">
+                <input type="hidden" id="starttime_utc" name="starttime_utc">
+                <input type="hidden" id="endtime_utc" name="endtime_utc">
+
                 <div class="field">
                     <label for="ingredients">Ingredients</label>
                     <input type="text" id="ingredients" name="ingredients" placeholder="e.g., Wheat, dairy, tomatoes, basil" required>
@@ -64,5 +68,53 @@
             </form>
         </div>
     </main>
+
+    <script>
+        (function () {
+            const form = document.getElementById("foodPostForm");
+            const startInput = document.getElementById("starttime");
+            const endInput = document.getElementById("endtime");
+            const offsetField = document.getElementById("client_tz_offset_minutes");
+            const startUtcField = document.getElementById("starttime_utc");
+            const endUtcField = document.getElementById("endtime_utc");
+
+            function timeToUtcIso(timeStr, baseDate, rollToNextDay) {
+                if (!timeStr) return "";
+                const parts = timeStr.split(":").map(Number);
+                if (parts.length < 2 || Number.isNaN(parts[0]) || Number.isNaN(parts[1])) return "";
+
+                const dt = new Date(
+                    baseDate.getFullYear(),
+                    baseDate.getMonth(),
+                    baseDate.getDate(),
+                    parts[0],
+                    parts[1],
+                    0,
+                    0
+                );
+                if (rollToNextDay) {
+                    dt.setDate(dt.getDate() + 1);
+                }
+                return dt.toISOString();
+            }
+
+            if (form) {
+                form.addEventListener("submit", () => {
+                    const now = new Date();
+                    offsetField.value = String(now.getTimezoneOffset());
+
+                    const startIso = timeToUtcIso(startInput.value, now, false);
+                    let endIso = timeToUtcIso(endInput.value, now, false);
+
+                    if (startIso && endIso && Date.parse(endIso) <= Date.parse(startIso)) {
+                        endIso = timeToUtcIso(endInput.value, now, true);
+                    }
+
+                    startUtcField.value = startIso;
+                    endUtcField.value = endIso;
+                });
+            }
+        })();
+    </script>
 </body>
 </html>

@@ -11,7 +11,7 @@
     <header>
         <div class="user-menu">
             {% if session.get("username") %}
-                <span class="username">{{session.get("username")}}</span>
+                <span class="username">{{ session.get("username") }}</span>
             {% endif %}
             <button type="button" class="personIcon" id="userMenuBtn" aria-label="Account menu" aria-expanded="false" aria-controls="userDropdown">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -44,12 +44,15 @@
                 {% set raw_pct = (rem / tot * 100) if tot > 0 else 0 %}
                 {% set pct = 0 if raw_pct < 0 else (100 if raw_pct > 100 else raw_pct) %}
                 <details
-                    class="card{% if food['expiring_soon'] %} card--expiring{% endif %}{% if food['minutes_left'] is not none and food['minutes_left'] <= 0 %} card--expired{% endif %}"
+                    class="card{% if food['expiring_soon'] %} card--expiring{% endif %}{% if food['is_expired'] %} card--expired{% endif %}{% if rem <= 0 %} card--soldout{% endif %}"
                     data-id="{{ food['id'] }}"
-                    data-start-time="{{ food['startTime'] }}"
-                    data-end-time="{{ food['endTime'] }}"
+                    data-start-at="{{ food['start_at'].isoformat() }}"
+                    data-end-at="{{ food['end_at'].isoformat() }}"
                 >
                     <summary>
+                        {% if food["is_sample"] %}
+                            <span class="sample-tag">Sample</span>
+                        {% endif %}
                         <span
                             class="expiry-badge"
                             role="status"
@@ -57,8 +60,6 @@
                         >
                             {% if food["minutes_left"] is not none and food["minutes_left"] > 0 %}
                                 {{ food["minutes_left"]|round(0, 'floor')|int }}m left
-                            {% else %}
-                                20 minutes left
                             {% endif %}
                         </span>
                         <div class="top">
@@ -79,7 +80,7 @@
                         </div>
                         <div class="bar"><div data-pct="{{ pct|round|int }}"></div></div>
                         <div class="meta">
-                            <span class="time">🕒 {{ food["startTime"] }} - {{ food["endTime"] }}</span>
+                            <span class="time" data-time-range>🕒</span>
                             <span class="more">
                                 <span class="closed-txt">More info</span><span class="open-txt">Less</span>
                                 <span class="chev">▾</span>
